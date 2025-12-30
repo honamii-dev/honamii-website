@@ -1,66 +1,52 @@
 import React from 'react';
-import { PenTool, User, Gamepad2 } from 'lucide-react';
-import Reveal from './Reveal';
-
-const SERVICES_DATA = [
-  {
-    title: 'Character Design',
-    icon: <User className="w-5 h-5" />,
-    items: ['Original Characters (OC)', 'RPG Character Sheets', 'Turnarounds', 'Costume Design']
-  },
-  {
-    title: '2D Illustration',
-    icon: <PenTool className="w-5 h-5" />,
-    items: ['Splash Art', 'Promotional Key Visuals', 'Light Novel Covers', 'Twitch Emotes']
-  },
-  {
-    title: 'Game & Stream Assets',
-    icon: <Gamepad2 className="w-5 h-5" />,
-    items: ['Live2D Model Art', 'UI/HUD Design', 'Stream Overlays', 'Item Icons']
-  }
-];
+import { motion } from 'framer-motion';
 
 const Services: React.FC = () => {
   return (
-    <section id="services" className="py-24 border-t border-neutral-200 scroll-mt-12">
-      <div className="px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Header */}
-          <div className="lg:col-span-4 space-y-6">
-            <Reveal>
-                <h2 className="text-4xl lg:text-5xl font-semibold text-neutral-900">Expertise</h2>
-            </Reveal>
-            <Reveal delay={100}>
-                <p className="text-lg text-neutral-500 max-w-sm leading-relaxed">
-                From initial sketches to final rigged models. I craft the visual identity for your game or streaming persona.
-                </p>
-            </Reveal>
-          </div>
+    <section id="about" className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
+      <div className="px-6 lg:px-8 xl:px-12">
+        {/* Two Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
-          {/* Service Cards */}
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SERVICES_DATA.map((service, index) => (
-              <Reveal key={index} delay={index * 150} width="100%">
-                <div className="bg-white p-8 rounded-2xl shadow-sm border border-neutral-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 h-full">
-                    <div className="flex items-center gap-3 mb-8">
-                    <div className="p-2 bg-neutral-100 rounded-lg text-neutral-900 group-hover:bg-turquoise-50 transition-colors">
-                        {service.icon}
-                    </div>
-                    <h3 className="font-semibold text-lg">{service.title}</h3>
-                    </div>
-                    <ul className="space-y-4">
-                    {service.items.map((item, idx) => (
-                        <li key={idx} className="text-neutral-500 text-sm font-medium hover:text-neutral-900 transition-colors cursor-default flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-full bg-neutral-300"></span>
-                        {item}
-                        </li>
-                    ))}
-                    </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {/* Left - Video */}
+          <motion.div
+            className="relative rounded-3xl overflow-hidden min-h-[400px] lg:min-h-[500px]"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <video
+              src="/compressedImages/AlphaAnimation.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="none"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </motion.div>
+
+          {/* Right - Text Content */}
+          <motion.div
+            className="space-y-6"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <h2 className="text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 leading-[1.1]">
+              A bit <span className="text-accent-500">about me</span>
+            </h2>
+
+            <p className="text-xl lg:text-2xl font-medium text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              No handoffs between artists. Just you and me from sketch to final piece.
+            </p>
+
+            <p className="text-neutral-500 dark:text-neutral-400 text-base leading-relaxed">
+              VTuber models, game art, illustrations. I genuinely love what I do, and I think it shows.
+            </p>
+          </motion.div>
 
         </div>
       </div>

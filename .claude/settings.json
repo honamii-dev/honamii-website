@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit:*",
+      "Write:*",
+      "MultiEdit:*",
+      "Bash:*",
+      "Read:*",
+      "Glob:*",
+      "Grep:*",
+      "TodoWrite:*",
+      "Task:*",
+      "WebSearch:*",
+      "WebFetch:*"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "sandbox": {
+    "enabled": false
+  }
+}

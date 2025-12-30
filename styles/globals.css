@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* Dark mode configuration for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================
+   CUSTOM THEME CONFIGURATION
+   ================================ */
+@theme {
+  /* Custom colors - Primary accent */
+  --color-accent-50: #faf0fc;
+  --color-accent-100: #f3d9f8;
+  --color-accent-200: #e6b3f0;
+  --color-accent-300: #d480e5;
+  --color-accent-400: #c266d9;
+  --color-accent-500: #a550bb;
+  --color-accent-600: #8a42a0;
+  --color-accent-700: #703585;
+  --color-accent-800: #56286a;
+  --color-accent-900: #3d1c4f;
+
+  /* Custom fonts */
+  --font-sans: 'Google Sans', 'Inter', sans-serif;
+
+  /* Custom timing functions */
+  --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ================================
+   FONT DEFINITIONS
+   ================================ */
+@font-face {
+  font-family: 'Google Sans';
+  src: local('Google Sans'), local('GoogleSans'), local('Product Sans');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  src: local('Google Sans Bold'), local('GoogleSans-Bold'), local('Product Sans Bold');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ================================
+   BASE STYLES
+   ================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Google Sans', 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Smooth color transitions for dark mode */
+* {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Disable transitions on page load */
+.preload * {
+  transition: none !important;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(165, 80, 187, 0.3);
+}
+
+.dark ::selection {
+  background-color: rgba(165, 80, 187, 0.4);
+}
+
+/* ================================
+   UTILITY CLASSES
+   ================================ */
+/* Hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar for light mode */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background-color: #f5f5f5;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d4d4d4;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #a3a3a3;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background-color: #262626;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #525252;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #737373;
+}
+
+/* Reveal animations */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Shimmer effect for loading states */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* ================================
+   CUSTOM CURSOR STYLES
+   ================================ */
+#custom-cursor {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+#custom-cursor .cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+#custom-cursor .cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+#custom-cursor.hovering .cursor-dot {
+  width: 12px;
+  height: 12px;
+}
+
+#custom-cursor.hovering .cursor-ring {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(165, 80, 187, 0.8);
+}
+
+#custom-cursor.clicking .cursor-ring {
+  width: 30px;
+  height: 30px;
+}
+
+/* Hide default cursor on hover-capable devices */
+@media (hover: hover) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+/* Show default cursor on touch devices and hide custom cursor */
+@media (hover: none) and (pointer: coarse) {
+  #custom-cursor {
+    display: none !important;
+  }
+
+  *, *::before, *::after {
+    cursor: auto !important;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+   ================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ================================
+   PRINT STYLES
+   ================================ */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,50 +1,48 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
 
 interface RevealProps {
   children: React.ReactNode;
   width?: 'fit-content' | '100%';
-  delay?: number; // delay in ms
+  delay?: number;
   className?: string;
+  direction?: 'up' | 'down' | 'left' | 'right';
 }
 
-const Reveal: React.FC<RevealProps> = ({ children, width = 'fit-content', delay = 0, className = "" }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Once visible, we can disconnect if we only want it to animate once
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.1, // Trigger when 10% of element is visible
-        rootMargin: "0px 0px -50px 0px" // Offset slightly so it triggers before bottom
-      }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
+const Reveal: React.FC<RevealProps> = ({
+  children,
+  width = 'fit-content',
+  delay = 0,
+  className = '',
+  direction = 'up'
+}) => {
+  const getInitialPosition = () => {
+    switch (direction) {
+      case 'up': return { y: 30, x: 0 };
+      case 'down': return { y: -30, x: 0 };
+      case 'left': return { y: 0, x: 30 };
+      case 'right': return { y: 0, x: -30 };
+      default: return { y: 30, x: 0 };
     }
+  };
 
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, []);
+  const initial = getInitialPosition();
 
   return (
-    <div 
-      ref={ref} 
-      style={{ width, transitionDelay: `${delay}ms` }} 
-      className={`${className} ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
+    <motion.div
+      style={{ width }}
+      className={className}
+      initial={{ opacity: 0, ...initial }}
+      whileInView={{ opacity: 1, y: 0, x: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{
+        duration: 0.8,
+        delay: delay / 1000,
+        ease: [0.16, 1, 0.3, 1],
+      }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
 
