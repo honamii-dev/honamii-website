@@ -63,7 +63,7 @@ const Contact: React.FC = () => {
 
         {/* Social Links - Centered */}
         <motion.div
-          className="flex justify-center gap-6 mb-16"
+          className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
