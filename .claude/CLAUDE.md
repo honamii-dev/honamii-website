@@ -13,12 +13,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | React | 19.x | UI Framework |
 | Vite | 6.x | Build tool & dev server |
 | TypeScript | 5.8.x | Type safety |
+| Tailwind CSS | 4.x | Utility-first styling |
+| Framer Motion | 12.x | Animations & transitions |
 | Lucide React | 0.562.x | Icon library |
 
 ## Build/Dev Commands
 
 ```bash
-npm run dev      # Start development server
+npm run dev      # Start development server (port 3000)
 npm run build    # Build for production
 npm run preview  # Preview production build
 ```
@@ -26,20 +28,27 @@ npm run preview  # Preview production build
 ## Project Structure
 
 ```
-├── App.tsx              # Main application component
-├── index.tsx            # Entry point
-├── index.html           # HTML template
+├── App.tsx                 # Main application with sidebar layout
+├── index.tsx               # Entry point
+├── index.html              # HTML template
 ├── components/
-│   ├── Sidebar.tsx      # Navigation sidebar
-│   ├── Hero.tsx         # Hero section
-│   ├── FeaturedWork.tsx # Portfolio showcase
-│   ├── Services.tsx     # Services offered
-│   ├── Pricing.tsx      # Pricing tiers
-│   ├── Testimonials.tsx # Client testimonials
-│   ├── FAQ.tsx          # Frequently asked questions
-│   ├── Contact.tsx      # Contact form
-│   └── Reveal.tsx       # Animation wrapper
-└── .claude/             # Claude Code configuration
+│   ├── Sidebar.tsx         # Navigation sidebar with brand + theme toggle
+│   ├── Hero.tsx            # Hero section with video
+│   ├── VideoShowcase.tsx   # Video showcase section
+│   ├── FeaturedWork.tsx    # Gallery grid with categories
+│   ├── Lightbox.tsx        # Full-screen image viewer
+│   ├── Services.tsx        # Services offered
+│   ├── Pricing.tsx         # Interactive price calculator
+│   ├── Testimonials.tsx    # Client testimonials carousel
+│   ├── FAQ.tsx             # Accordion FAQ
+│   ├── Contact.tsx         # Contact CTA + social links
+│   ├── Reveal.tsx          # Scroll animation wrapper
+│   └── MagneticButton.tsx  # Magnetic hover effect button
+├── styles/
+│   └── globals.css         # Tailwind imports + custom styles
+├── public/
+│   └── compressedImages/   # Optimized images and videos
+└── .claude/                # Claude Code configuration
 ```
 
 ---
@@ -114,7 +123,7 @@ The purple accent remains constant across both modes for brand consistency.
 
 The app uses a sidebar + main content flex layout:
 - **Sidebar**: Fixed 256px (w-64) width on desktop, hidden on mobile
-- **Main Content**: `flex-1 min-w-0` fills remaining space
+- **Main Content**: `flex-1 min-w-0` fills remaining space, max-width 1800px on 3xl screens
 
 ### Section Pattern
 
@@ -122,18 +131,29 @@ Every section component MUST follow this exact pattern:
 
 ```tsx
 <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800">
-  <div className="px-6 lg:px-8 xl:px-12">
+  <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
     {/* Content here */}
   </div>
 </section>
 ```
+
+### Breakpoints
+
+| Breakpoint | Width | Usage |
+|------------|-------|-------|
+| `sm` | 640px | Mobile landscape |
+| `md` | 768px | Tablet |
+| `lg` | 1024px | Desktop |
+| `xl` | 1280px | Large desktop |
+| `2xl` | 1536px | Wide screens |
+| `3xl` | 2560px | 2K displays |
 
 ### Key Rules
 
 | Rule | Value | Reason |
 |------|-------|--------|
 | **Section padding** | `py-20 lg:py-24` | Consistent vertical rhythm |
-| **Container padding** | `px-6 lg:px-8 xl:px-12` | Edge breathing room |
+| **Container padding** | `px-6 lg:px-8 xl:px-12 3xl:px-16` | Edge breathing room |
 | **NO max-width centering** | Avoid `max-w-* mx-auto` | Prevents layout gaps |
 | **Grid system** | `grid-cols-12` for complex layouts | Flexible column layouts |
 
@@ -145,9 +165,10 @@ Every section component MUST follow this exact pattern:
 
 ### DO NOT
 
-- ❌ Use `max-w-7xl mx-auto` on section inner containers (creates gaps)
-- ❌ Add variable sidebar widths (breaks layout consistency)
-- ❌ Use different padding scales across sections
+- Use `max-w-7xl mx-auto` on section inner containers (creates gaps)
+- Add variable sidebar widths (breaks layout consistency)
+- Use different padding scales across sections
+- Use Framer Motion `motion.div` with opacity animations when CSS hover is needed (conflicts)
 
 ---
 
@@ -166,6 +187,7 @@ Every section component MUST follow this exact pattern:
 - Prefer semantic class groupings (layout → spacing → typography → colors)
 - Use custom values sparingly with `[#hex]` notation
 - Dark mode: Use `dark:` variants
+- Use `group` and `group-hover:` for parent-child hover effects
 
 ### File Naming
 
@@ -175,17 +197,41 @@ Every section component MUST follow this exact pattern:
 
 ---
 
+## Animation Patterns
+
+### Reveal Animation
+Use the `Reveal` component for scroll-triggered fade-in animations:
+```tsx
+<Reveal delay={100}>
+  <h2>Content</h2>
+</Reveal>
+```
+
+### Hover Effects
+For CSS-based hover effects (opacity, transform), use regular `div` instead of `motion.div` to avoid conflicts with Framer Motion's animation overrides.
+
+### MagneticButton
+Use for CTAs that need magnetic hover effect:
+```tsx
+<MagneticButton as="a" href="..." className="...">
+  Button Text
+</MagneticButton>
+```
+
+---
+
 ## Quick Reference
 
 **When adding new UI elements:**
-1. Check design-guidelines.md for color/typography reference
-2. Use existing components as patterns
-3. Maintain consistent spacing (Tailwind's spacing scale)
-4. Test in both light and dark modes
-5. Ensure responsive behavior (mobile-first)
+1. Use existing components as patterns
+2. Maintain consistent spacing (Tailwind's spacing scale)
+3. Test in both light and dark modes
+4. Ensure responsive behavior (mobile-first, check md: and 3xl: breakpoints)
+5. Use `group-hover:` for hover-to-reveal patterns
 
 **Preferred patterns:**
 - `useState` for local component state
 - Props drilling for shallow hierarchies
 - Lucide icons for all iconography
-- Tailwind for all styling (no CSS files)
+- Tailwind for all styling (no CSS files except globals.css)
+- CSS hover for simple show/hide, Framer Motion for complex animations

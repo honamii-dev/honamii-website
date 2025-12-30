@@ -1,20 +1,107 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Honamii Portfolio Website
 
-# Run and deploy your AI Studio app
+A modern, responsive portfolio website for **Honamii**, a character artist specializing in anime-style illustrations, VTuber designs, and Live2D models.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1CgtDK6qM_7KxIxE54sGDmGPXNVQxK6Cs
+- Clean monochromatic design with purple accent
+- Dark/light mode toggle
+- Smooth scroll animations with Framer Motion
+- Interactive pricing calculator
+- Responsive layout (mobile, tablet, desktop, 2K displays)
+- Gallery with lightbox view
+- Testimonials carousel
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+| Technology | Purpose |
+|------------|---------|
+| React 19 | UI Framework |
+| Vite 6 | Build tool & dev server |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Framer Motion | Animations |
+| Lucide React | Icons |
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Prerequisites:** Node.js 18+
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+The dev server runs at `http://localhost:3000`
+
+## Project Structure
+
+```
+├── App.tsx                 # Main app with sidebar layout
+├── index.tsx               # Entry point
+├── components/
+│   ├── Sidebar.tsx         # Navigation + brand + theme toggle
+│   ├── Hero.tsx            # Hero section with video
+│   ├── VideoShowcase.tsx   # Video showcase section
+│   ├── FeaturedWork.tsx    # Gallery grid + lightbox
+│   ├── Services.tsx        # Services offered
+│   ├── Pricing.tsx         # Interactive price calculator
+│   ├── Testimonials.tsx    # Client testimonials carousel
+│   ├── FAQ.tsx             # Accordion FAQ
+│   ├── Contact.tsx         # Contact CTA + social links
+│   ├── Reveal.tsx          # Scroll animation wrapper
+│   ├── MagneticButton.tsx  # Magnetic hover effect button
+│   └── Lightbox.tsx        # Full-screen image viewer
+├── styles/
+│   └── globals.css         # Tailwind imports + custom styles
+├── public/
+│   └── compressedImages/   # Optimized images and videos
+└── tailwind.config.js      # Tailwind configuration
+```
+
+## Design System
+
+### Colors
+
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `accent-500` | `#a550bb` | Primary purple accent |
+| `neutral-50` | `#fcfcfc` | Light backgrounds |
+| `neutral-900` | `#171717` | Dark backgrounds/text |
+
+### Breakpoints
+
+| Breakpoint | Width | Target |
+|------------|-------|--------|
+| `sm` | 640px | Mobile landscape |
+| `md` | 768px | Tablet |
+| `lg` | 1024px | Desktop |
+| `xl` | 1280px | Large desktop |
+| `2xl` | 1536px | Wide screens |
+| `3xl` | 2560px | 2K displays |
+
+## Deployment
+
+The site is configured for Netlify deployment. Push to `main` branch triggers automatic builds.
+
+## Social Links
+
+- [Discord](https://discord.gg/mvzVwUjE)
+- [X (Twitter)](https://x.com/honamiiart)
+- [ArtStation](https://www.artstation.com/keychainz4)
+- [Pixiv](https://www.pixiv.net/users/43277197)
+- [Instagram](https://www.instagram.com/honamiiart/)
+- [Ko-fi](https://ko-fi.com/honamiiart)
+
+## License
+
+All artwork is copyright Honamii. Code is available for reference.
