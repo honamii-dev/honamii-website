@@ -5,7 +5,7 @@ import MagneticButton from './MagneticButton';
 
 const Pricing: React.FC = () => {
   const [options, setOptions] = useState({
-    type: 'fullbody',
+    type: 'full body',
     background: 'simple',
     characters: 1,
     commercial: false,
@@ -13,20 +13,20 @@ const Pricing: React.FC = () => {
   });
 
   const basePrices: Record<string, number> = {
-    headshot: 80,
-    bust: 150,
-    halfbody: 250,
-    fullbody: 350,
+    'head & icon': 25,
+    'waist & half body': 85,
+    'thigh up & 3/4 body': 110,
+    'full body': 145,
   };
 
   const backgroundPrices: Record<string, number> = {
     transparent: 0,
-    simple: 30,
-    detailed: 100,
+    simple: 15,
+    detailed: 40,
   };
 
   const calculatePrice = () => {
-    let price = basePrices[options.type] || 350;
+    let price = basePrices[options.type] || 145;
     price += backgroundPrices[options.background] || 0;
     price *= options.characters;
     if (options.commercial) price *= 1.5;
@@ -36,7 +36,7 @@ const Pricing: React.FC = () => {
 
   return (
     <section id="pricing" className="py-12 sm:py-16 lg:py-20 xl:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
-      <div className="px-6 lg:px-8 xl:px-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20">
 
           {/* Left Side - Text + CTA */}
@@ -56,7 +56,7 @@ const Pricing: React.FC = () => {
             <Reveal delay={200}>
               <MagneticButton
                 as="a"
-                href="https://discord.gg/honamii"
+                href="https://discord.gg/mvzVwUjE"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-white font-medium rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(165,80,187,0.4)] hover:shadow-[0_0_35px_rgba(165,80,187,0.6)]"

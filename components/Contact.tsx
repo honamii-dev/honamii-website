@@ -4,19 +4,21 @@ import { ArrowUpRight } from 'lucide-react';
 import MagneticButton from './MagneticButton';
 
 const SOCIAL_LINKS = [
-  { name: 'Twitter/X', href: 'https://twitter.com/honamii' },
-  { name: 'Pixiv', href: 'https://www.pixiv.net/users/honamii' },
-  { name: 'ArtStation', href: 'https://www.artstation.com/honamii' },
+  { name: 'X', href: 'https://x.com/honamiiart' },
+  { name: 'ArtStation', href: 'https://www.artstation.com/keychainz4' },
+  { name: 'Pixiv', href: 'https://www.pixiv.net/users/43277197' },
+  { name: 'Instagram', href: 'https://www.instagram.com/honamiiart/' },
+  { name: 'Ko-fi', href: 'https://ko-fi.com/honamiiart' },
 ];
 
 const Contact: React.FC = () => {
   return (
     <section id="contact" className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 scroll-mt-12">
-      <div className="px-6 lg:px-8 xl:px-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Main CTA - All centered */}
         <div className="flex flex-col items-center text-center mb-16">
           <motion.h2
-            className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 mb-6"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -46,7 +48,7 @@ const Contact: React.FC = () => {
           >
             <MagneticButton
               as="a"
-              href="https://discord.gg/honamii"
+              href="https://discord.gg/mvzVwUjE"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-white font-medium rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(165,80,187,0.4)] hover:shadow-[0_0_35px_rgba(165,80,187,0.6)]"

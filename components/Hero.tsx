@@ -6,14 +6,14 @@ import MagneticButton from './MagneticButton';
 const Hero: React.FC = () => {
 
   return (
-    <section id="home" className="min-h-screen flex items-center scroll-mt-12 pt-20 lg:pt-0">
-      <div className="w-full px-6 lg:px-8 xl:px-12 py-12 lg:py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section id="home" className="min-h-screen flex items-center scroll-mt-12 pt-20 md:pt-0">
+      <div className="w-full px-6 md:px-8 xl:px-12 3xl:px-16 py-12 md:py-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-center">
 
           {/* Left Content */}
           <div className="space-y-8">
             <Reveal>
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 leading-[1.1]">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 leading-[1.1]">
                 Hi, I'm Honamii! I bring <span className="text-accent-500">characters</span> to life.
               </h1>
             </Reveal>
@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
               <div className="flex flex-wrap gap-4">
                 <MagneticButton
                   as="a"
-                  href="https://discord.gg/honamii"
+                  href="https://discord.gg/mvzVwUjE"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent-500 hover:bg-accent-400 text-white font-medium rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(165,80,187,0.4)] hover:shadow-[0_0_35px_rgba(165,80,187,0.6)]"
@@ -52,8 +52,8 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Right Content - Visual Showcase */}
-          <Reveal delay={500} width="100%" className="w-full h-full flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-lg xl:max-w-xl">
+          <Reveal delay={500} width="100%" className="w-full h-full flex justify-center md:justify-end">
+            <div className="relative w-full max-w-lg xl:max-w-xl 2xl:max-w-2xl 3xl:max-w-3xl">
               <div className="relative w-full aspect-[4/5] bg-neutral-900 dark:bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center">
                 {/* Main Hero Video */}
                 <video

@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Download, ExternalLink } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLightbox } from '../context/LightboxContext';
 
 const Lightbox: React.FC = () => {
@@ -111,7 +111,7 @@ const Lightbox: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.3 }}
-            className="relative max-w-[95vw] sm:max-w-[90vw] lg:max-w-6xl max-h-[85vh] mx-2 sm:mx-4"
+            className="relative max-w-[95vw] sm:max-w-[90vw] lg:max-w-6xl max-h-[85vh] mx-2 sm:mx-4 group"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Image */}
@@ -122,13 +122,8 @@ const Lightbox: React.FC = () => {
               layoutId={`image-${currentItem.id}`}
             />
 
-            {/* Info Panel */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 lg:p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-b-lg"
-            >
+            {/* Info Panel - Shows on hover */}
+            <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 lg:p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-b-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <div className="flex justify-between items-end gap-4">
                 <div className="min-w-0 flex-1">
                   <span className="text-accent-400 text-xs sm:text-sm font-medium uppercase tracking-wider">
@@ -147,21 +142,8 @@ const Lightbox: React.FC = () => {
                     {currentItem.client && <span className="hidden sm:inline">Client: {currentItem.client}</span>}
                   </div>
                 </div>
-
-                {/* Action buttons */}
-                <div className="flex gap-2 sm:gap-3 flex-shrink-0">
-                  <a
-                    href={currentItem.src}
-                    download
-                    className="p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-                    aria-label="Download image"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Download size={16} className="sm:w-5 sm:h-5" />
-                  </a>
-                </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Thumbnail Strip */}

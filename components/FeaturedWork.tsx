@@ -7,7 +7,7 @@ import { PORTFOLIO_ITEMS, getItemsByCategory } from '../data/portfolio';
 
 const CATEGORY_INFO: Record<string, string> = {
   'Fan Art': 'Illustrations of characters from games and anime I love.',
-  'Original': 'My own character designs and concepts.',
+  'Original': 'Original character designs and concepts.',
   'Commission': 'Custom pieces created for clients.',
   'Chibi': 'Cute, stylized mini versions of characters.',
 };
@@ -49,16 +49,16 @@ const CategoryRow: React.FC<{
         <div className="flex gap-2">
           <motion.button
             onClick={() => scroll('left')}
-            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center shadow-md shadow-neutral-200/50 dark:shadow-black/20 transition-all"
-            whileHover={{ scale: 1.1, y: -2, boxShadow: '0 8px 20px rgba(0,0,0,0.15)' }}
+            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center transition-all"
+            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
             <ChevronLeft size={18} className="text-neutral-600 dark:text-neutral-400" />
           </motion.button>
           <motion.button
             onClick={() => scroll('right')}
-            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center shadow-md shadow-neutral-200/50 dark:shadow-black/20 transition-all"
-            whileHover={{ scale: 1.1, y: -2, boxShadow: '0 8px 20px rgba(0,0,0,0.15)' }}
+            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center transition-all"
+            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
             <ChevronRight size={18} className="text-neutral-600 dark:text-neutral-400" />
@@ -80,14 +80,11 @@ const CategoryRow: React.FC<{
           >
             {/* Card with animated shadow and lift */}
             <motion.div
-              className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 mb-3"
+              className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 relative"
               whileHover={{
-                y: -8,
-                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 12px 24px -8px rgba(0, 0, 0, 0.2)'
+                y: -6
               }}
-              initial={{
-                boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.2), 0 4px 12px -4px rgba(0, 0, 0, 0.1)'
-              }}
+              initial={{}}
               transition={{
                 type: 'spring',
                 stiffness: 300,
@@ -106,11 +103,16 @@ const CategoryRow: React.FC<{
                   damping: 25
                 }}
               />
+              {/* Title overlay - bottom left, shows on hover */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-medium text-white truncate">
+                    {item.title}
+                  </h4>
+                  <ChevronRight size={16} className="text-white flex-shrink-0" />
+                </div>
+              </div>
             </motion.div>
-
-            <h4 className="text-sm font-medium text-neutral-900 dark:text-neutral-100 truncate group-hover:text-accent-500 transition-colors duration-300">
-              {item.title}
-            </h4>
           </motion.div>
         ))}
       </div>
@@ -123,12 +125,12 @@ const FeaturedWork: React.FC = () => {
 
   return (
     <section id="work" className="py-16 lg:py-20 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
-      <div className="px-6 lg:px-8 xl:px-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         <Reveal>
           <h2 className="text-3xl lg:text-4xl font-semibold text-neutral-900 dark:text-neutral-50 mb-2">
-            Some of my <span className="text-accent-500">work</span>
+            My <span className="text-accent-500">Gallery</span>
           </h2>
-          <p className="text-neutral-500 dark:text-neutral-400 mb-10">
+          <p className="text-lg text-neutral-500 dark:text-neutral-400 mb-10">
             Click any image to view it in full size.
           </p>
         </Reveal>

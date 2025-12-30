@@ -35,12 +35,12 @@ const FAQ: React.FC = () => {
 
   return (
     <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800">
-      <div className="px-6 lg:px-8 xl:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12">
           {/* Header */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5">
             <Reveal>
-              <h2 className="text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 mb-6">
                 <span className="text-accent-500">FAQ</span>
               </h2>
             </Reveal>
@@ -52,7 +52,7 @@ const FAQ: React.FC = () => {
 
             <Reveal delay={200}>
               <motion.a
-                href="https://discord.gg/honamii"
+                href="https://discord.gg/mvzVwUjE"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-accent-500 hover:text-accent-600 font-medium transition-colors"
@@ -65,7 +65,7 @@ const FAQ: React.FC = () => {
           </div>
 
           {/* FAQ Items */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="md:col-span-7 space-y-4">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openIndex === index;
               return (

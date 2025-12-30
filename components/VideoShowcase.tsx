@@ -38,9 +38,9 @@ const VideoShowcase: React.FC = () => {
 
   return (
     <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
-      <div className="px-6 lg:px-8 xl:px-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
 
           {/* Left - Comparison Slider */}
           <Reveal>
@@ -110,12 +110,12 @@ const VideoShowcase: React.FC = () => {
           {/* Right - Content */}
           <Reveal delay={100}>
             <div className="space-y-6">
-              <h2 className="text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 leading-[1.1]">
-                From still to <span className="text-accent-500">motion</span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 leading-[1.1]">
+                From concept to <span className="text-accent-500">creation</span>
               </h2>
 
-              <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                I rig and animate your character after the design is done. One artist, start to finish.
+              <p className="text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                Got a character in mind? Let's work together to bring them to life.
               </p>
             </div>
           </Reveal>

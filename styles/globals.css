@@ -202,23 +202,6 @@ body {
   height: 30px;
 }
 
-/* Hide default cursor on hover-capable devices */
-@media (hover: hover) {
-  *, *::before, *::after {
-    cursor: none !important;
-  }
-}
-
-/* Show default cursor on touch devices and hide custom cursor */
-@media (hover: none) and (pointer: coarse) {
-  #custom-cursor {
-    display: none !important;
-  }
-
-  *, *::before, *::after {
-    cursor: auto !important;
-  }
-}
 
 /* ================================
    REDUCED MOTION

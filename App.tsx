@@ -2,7 +2,6 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Sidebar from './components/Sidebar';
 import Hero from './components/Hero';
-import CustomCursor from './components/CustomCursor';
 import PageTransition from './components/PageTransition';
 
 // Lazy load below-the-fold components
@@ -45,9 +44,6 @@ function App() {
 
   return (
     <>
-      {/* Custom Cursor - Only on hover-capable devices */}
-      <CustomCursor />
-
       {/* Lightbox Modal */}
       <Suspense fallback={null}>
         <Lightbox />
@@ -64,7 +60,7 @@ function App() {
         {/* Main Content Area */}
         <AnimatePresence mode="wait">
           <PageTransition>
-            <main className="flex-1 min-w-0 relative">
+            <main className="flex-1 min-w-0 relative 3xl:max-w-[1800px]">
               <Hero />
               <Suspense fallback={null}>
                 <VideoShowcase />

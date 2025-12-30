@@ -64,12 +64,12 @@ const Testimonials: React.FC = () => {
 
   return (
     <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 overflow-hidden">
-      <div className="px-6 lg:px-8 xl:px-12">
+      <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Header */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
           <div>
             <Reveal>
-              <h2 className="text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-neutral-900 dark:text-neutral-50 mb-4">
                 Kind <span className="text-accent-500">words</span>
               </h2>
             </Reveal>
