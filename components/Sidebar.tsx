@@ -17,18 +17,16 @@ const NAV_ITEMS = [
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ mobileMenuOpen, setMobileMenuOpen, activeSection }) => {
-  // Keyboard shortcuts for navigation
+  // Keyboard shortcuts for navigation + Esc to close mobile menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't trigger if modifier keys are pressed (allow Ctrl+C, Ctrl+W, etc.)
-      if (e.ctrlKey || e.metaKey || e.altKey) {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
         return;
       }
 
-      // Don't trigger if user is typing in an input
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        return;
-      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       const key = e.key.toUpperCase();
       const navItem = NAV_ITEMS.find(item => item.shortcut === key);
@@ -42,14 +40,14 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileMenuOpen, setMobileMenuOpen, ac
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
 
   return (
     <>
       {/* Mobile Toggle */}
       <motion.button
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="lg:hidden fixed top-4 right-4 z-50 p-2 bg-white dark:bg-neutral-800 rounded-full shadow-md hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+        className="lg:hidden fixed top-4 right-4 z-50 p-3 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-xl rounded-full shadow-lg hover:bg-white dark:hover:bg-neutral-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
         aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
         aria-expanded={mobileMenuOpen}
         aria-controls="mobile-navigation"
@@ -99,7 +97,7 @@ const Sidebar: React.FC<SidebarProps> = ({ mobileMenuOpen, setMobileMenuOpen, ac
       <aside
         id="mobile-navigation"
         className={`
-          fixed inset-y-0 left-0 z-40 w-64 bg-neutral-50 dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800 transform transition-transform duration-300 ease-out
+          fixed inset-y-0 left-0 z-40 w-64 bg-neutral-50/90 dark:bg-neutral-900/90 backdrop-blur-xl border-r border-neutral-200/60 dark:border-neutral-800/60 transform transition-transform duration-300 ease-out
           ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex-shrink-0 lg:overflow-y-auto
         `}

@@ -37,7 +37,7 @@ const VideoShowcase: React.FC = () => {
   };
 
   return (
-    <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
+    <section className="py-20 lg:py-24 border-t border-neutral-200/50 dark:border-neutral-800/50 scroll-mt-12">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Two Column Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
@@ -46,7 +46,7 @@ const VideoShowcase: React.FC = () => {
           <Reveal>
             <div
               ref={containerRef}
-              className="relative rounded-3xl overflow-hidden cursor-ew-resize select-none"
+              className="relative rounded-3xl overflow-hidden cursor-ew-resize select-none shadow-lg"
               onMouseDown={handleMouseDown}
               onMouseUp={handleMouseUp}
               onMouseLeave={handleMouseUp}
@@ -62,7 +62,7 @@ const VideoShowcase: React.FC = () => {
                   loop
                   muted
                   playsInline
-                  preload="none"
+                  preload="auto"
                   className="w-full h-auto"
                 />
 

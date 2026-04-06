@@ -93,12 +93,12 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2023',
   },
   {
-    id: 'pamina',
-    src: '/compressedImages/Pamina.png',
-    alt: 'Pamina Character',
-    title: 'Pamina',
+    id: 'holding-rose',
+    src: '/compressedImages/HoldingRose.mp4',
+    alt: 'Holding Rose Animation',
+    title: 'Holding Rose',
     category: 'Original',
-    description: 'Original character illustration',
+    description: 'Character animation holding a rose',
     year: '2024',
   },
   {

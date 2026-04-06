@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from './Reveal';
@@ -20,10 +20,26 @@ const CategoryRow: React.FC<{
   onImageClick: (item: typeof PORTFOLIO_ITEMS[0], items: typeof PORTFOLIO_ITEMS) => void;
 }> = ({ category, items, onImageClick }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = () => {
+    if (!scrollRef.current) return;
+    const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+    setCanScrollLeft(scrollLeft > 10);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+  };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateScrollState();
+    el.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => el.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
-      // Card width (w-64 = 256px) + gap (gap-4 = 16px) = 272px per card, scroll 3 at a time
       const scrollAmount = 272 * 3;
       scrollRef.current.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
@@ -49,17 +65,17 @@ const CategoryRow: React.FC<{
         <div className="flex gap-2">
           <motion.button
             onClick={() => scroll('left')}
-            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center transition-all"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            className={`w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm flex items-center justify-center transition-all ${!canScrollLeft ? 'opacity-30 cursor-default' : ''}`}
+            whileHover={canScrollLeft ? { scale: 1.1 } : {}}
+            whileTap={canScrollLeft ? { scale: 0.95 } : {}}
           >
             <ChevronLeft size={18} className="text-neutral-600 dark:text-neutral-400" />
           </motion.button>
           <motion.button
             onClick={() => scroll('right')}
-            className="w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 flex items-center justify-center transition-all"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
+            className={`w-10 h-10 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm flex items-center justify-center transition-all ${!canScrollRight ? 'opacity-30 cursor-default' : ''}`}
+            whileHover={canScrollRight ? { scale: 1.1 } : {}}
+            whileTap={canScrollRight ? { scale: 0.95 } : {}}
           >
             <ChevronRight size={18} className="text-neutral-600 dark:text-neutral-400" />
           </motion.button>
@@ -67,54 +83,61 @@ const CategoryRow: React.FC<{
       </div>
 
       {/* Scrollable Cards */}
-      <div
-        ref={scrollRef}
-        className="flex gap-5 overflow-x-auto hide-scrollbar scroll-smooth py-4"
-      >
-        {items.map((item) => (
-          <motion.div
-            key={item.id}
-            className="flex-shrink-0 w-64 cursor-pointer group relative"
-            onClick={() => onImageClick(item, items)}
-            initial={false}
-          >
-            {/* Card with animated shadow and lift */}
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          className="flex gap-5 overflow-x-auto hide-scrollbar scroll-smooth py-4"
+        >
+          {items.map((item) => (
             <motion.div
-              className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 relative"
-              whileHover={{
-                y: -6
-              }}
-              initial={{}}
-              transition={{
-                type: 'spring',
-                stiffness: 300,
-                damping: 20
-              }}
+              key={item.id}
+              className="flex-shrink-0 w-56 sm:w-64 cursor-pointer group relative"
+              onClick={() => onImageClick(item, items)}
+              initial={false}
             >
-              <motion.img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                className="w-full h-full object-cover"
-                whileHover={{ scale: 1.08 }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 200,
-                  damping: 25
-                }}
-              />
-              {/* Title overlay - bottom left, shows on hover */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-medium text-white truncate">
-                    {item.title}
-                  </h4>
-                  <ChevronRight size={16} className="text-white flex-shrink-0" />
+              <motion.div
+                className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 relative shadow-sm hover:shadow-xl transition-shadow duration-300"
+                whileHover={{ y: -6 }}
+                initial={{}}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              >
+                {item.src.endsWith('.mp4') ? (
+                  <motion.video
+                    src={item.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                  />
+                ) : (
+                  <motion.img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                  />
+                )}
+                {/* Title overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 invisible group-hover:visible">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-sm font-medium text-white truncate">{item.title}</h4>
+                    <ChevronRight size={16} className="text-white flex-shrink-0" />
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
+
+        {/* Scroll fade edge - right */}
+        {canScrollRight && (
+          <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-neutral-50/90 dark:from-neutral-900/90 to-transparent pointer-events-none" />
+        )}
       </div>
     </div>
   );
@@ -124,7 +147,7 @@ const FeaturedWork: React.FC = () => {
   const { openLightbox } = useLightbox();
 
   return (
-    <section id="work" className="py-16 lg:py-20 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
+    <section id="work" className="py-16 lg:py-20 border-t border-neutral-200/50 dark:border-neutral-800/50 scroll-mt-12">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         <Reveal>
           <h2 className="text-3xl lg:text-4xl font-semibold text-neutral-900 dark:text-neutral-50 mb-2">

@@ -69,9 +69,8 @@
 
     <!-- Prevent FOUC -->
     <script>
-      // Check for dark mode preference
-      if (localStorage.getItem('theme') === 'dark' ||
-          (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      // Only apply dark mode if explicitly chosen by user
+      if (localStorage.getItem('theme') === 'dark') {
         document.documentElement.classList.add('dark');
       }
       // Add preload class to prevent transitions on page load

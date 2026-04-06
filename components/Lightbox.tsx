@@ -114,13 +114,26 @@ const Lightbox: React.FC = () => {
             className="relative max-w-[95vw] sm:max-w-[90vw] lg:max-w-6xl max-h-[85vh] mx-2 sm:mx-4 group"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Image */}
-            <motion.img
-              src={currentItem.src}
-              alt={currentItem.alt}
-              className="max-w-full max-h-[60vh] sm:max-h-[65vh] lg:max-h-[70vh] object-contain rounded-lg shadow-2xl"
-              layoutId={`image-${currentItem.id}`}
-            />
+            {/* Image or Video */}
+            {currentItem.src.endsWith('.mp4') ? (
+              <motion.video
+                src={currentItem.src}
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="max-w-full max-h-[60vh] sm:max-h-[65vh] lg:max-h-[70vh] object-contain rounded-lg shadow-2xl"
+                layoutId={`image-${currentItem.id}`}
+              />
+            ) : (
+              <motion.img
+                src={currentItem.src}
+                alt={currentItem.alt}
+                className="max-w-full max-h-[60vh] sm:max-h-[65vh] lg:max-h-[70vh] object-contain rounded-lg shadow-2xl"
+                layoutId={`image-${currentItem.id}`}
+              />
+            )}
 
             {/* Info Panel - Shows on hover */}
             <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 lg:p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-b-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">

@@ -13,7 +13,7 @@ const SOCIAL_LINKS = [
 
 const Contact: React.FC = () => {
   return (
-    <section id="contact" className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 scroll-mt-12">
+    <section id="contact" className="py-20 lg:py-24 border-t border-neutral-200/60 dark:border-neutral-800/60 scroll-mt-12">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Main CTA - All centered */}
         <div className="flex flex-col items-center text-center mb-16">

@@ -26,6 +26,11 @@
   --ease-luxury: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -154,6 +159,134 @@ body {
     transparent 100%
   );
   background-size: 200% 100%;
+}
+
+/* ================================
+   ABSTRACT BACKGROUND
+   ================================ */
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(0.95); }
+  66% { transform: translate(25px, -40px) scale(1.05); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  33% { transform: translate(20px, 40px) scale(0.95); }
+  66% { transform: translate(-30px, -20px) scale(1); }
+}
+
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-mesh::before,
+.bg-mesh::after,
+.bg-mesh .blob-3 {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+}
+
+.bg-mesh::before {
+  width: 600px;
+  height: 600px;
+  top: -10%;
+  right: -5%;
+  background: radial-gradient(circle, #e8e0ec 0%, #d4d4d8 40%, transparent 70%);
+  animation: floatBlob1 20s ease-in-out infinite;
+}
+
+.bg-mesh::after {
+  width: 500px;
+  height: 500px;
+  bottom: 10%;
+  left: -5%;
+  background: radial-gradient(circle, #ddd6e1 0%, #e5e5e5 40%, transparent 70%);
+  animation: floatBlob2 25s ease-in-out infinite;
+}
+
+.bg-mesh .blob-3 {
+  width: 450px;
+  height: 450px;
+  top: 40%;
+  left: 30%;
+  background: radial-gradient(circle, #ece5f0 0%, #f0f0f0 40%, transparent 70%);
+  animation: floatBlob3 22s ease-in-out infinite;
+}
+
+/* Dark mode: muted purple-tinted blobs */
+.dark .bg-mesh::before {
+  background: radial-gradient(circle, rgba(165, 80, 187, 0.08) 0%, rgba(38, 38, 38, 0.3) 40%, transparent 70%);
+  opacity: 0.5;
+}
+
+.dark .bg-mesh::after {
+  background: radial-gradient(circle, rgba(140, 70, 160, 0.06) 0%, rgba(38, 38, 38, 0.2) 40%, transparent 70%);
+  opacity: 0.5;
+}
+
+.dark .bg-mesh .blob-3 {
+  background: radial-gradient(circle, rgba(165, 80, 187, 0.05) 0%, rgba(30, 30, 30, 0.2) 40%, transparent 70%);
+  opacity: 0.4;
+}
+
+/* ================================
+   GRAIN EFFECT
+   ================================ */
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  animation: grainShift 8s steps(10) infinite;
+}
+
+/* ================================
+   SCROLL FADE INDICATORS
+   ================================ */
+.scroll-fade-right {
+  mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
+
+/* ================================
+   GLASSMORPHISM UTILITY
+   ================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+  background: rgba(38, 38, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ================================

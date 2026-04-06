@@ -63,7 +63,7 @@ const Testimonials: React.FC = () => {
   };
 
   return (
-    <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 overflow-hidden">
+    <section className="py-20 lg:py-24 border-t border-neutral-200/50 dark:border-neutral-800/50 overflow-hidden">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Header */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
@@ -116,7 +116,7 @@ const Testimonials: React.FC = () => {
             {TESTIMONIALS_DATA.map((t, i) => (
               <Reveal key={i} delay={i * 100}>
                 <motion.div
-                  className="min-w-[320px] md:min-w-[450px] bg-white dark:bg-neutral-800 p-8 md:p-10 rounded-3xl border border-neutral-100 dark:border-neutral-700 shadow-sm snap-start relative overflow-hidden group"
+                  className="min-w-[300px] md:min-w-[450px] bg-white/70 dark:bg-neutral-800/70 backdrop-blur-lg p-8 md:p-10 rounded-3xl border border-neutral-200/50 dark:border-neutral-700/50 shadow-sm snap-start relative overflow-hidden group"
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.3 }}
                 >

@@ -49,7 +49,12 @@ function App() {
         <Lightbox />
       </Suspense>
 
-      <div className="flex min-h-screen bg-neutral-50 dark:bg-neutral-900 relative isolate transition-colors duration-300">
+      {/* Abstract Background Mesh */}
+      <div className="bg-mesh" aria-hidden="true">
+        <div className="blob-3" />
+      </div>
+
+      <div className="flex min-h-screen bg-neutral-50/80 dark:bg-neutral-900/90 relative isolate transition-colors duration-300">
         {/* Fixed Sidebar */}
         <Sidebar
           mobileMenuOpen={mobileMenuOpen}

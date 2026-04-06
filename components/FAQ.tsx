@@ -34,7 +34,7 @@ const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800">
+    <section className="py-20 lg:py-24 border-t border-neutral-200/50 dark:border-neutral-800/50">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12">
           {/* Header */}
@@ -71,7 +71,7 @@ const FAQ: React.FC = () => {
               return (
                 <Reveal key={index} delay={index * 50} width="100%">
                   <motion.div
-                    className="bg-white dark:bg-neutral-800 rounded-2xl border border-neutral-200 dark:border-neutral-700 overflow-hidden"
+                    className="bg-white/70 dark:bg-neutral-800/70 backdrop-blur-lg rounded-2xl border border-neutral-200/60 dark:border-neutral-700/60 overflow-hidden"
                     initial={false}
                     animate={{
                       boxShadow: isOpen

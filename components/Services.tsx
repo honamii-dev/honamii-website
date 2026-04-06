@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const Services: React.FC = () => {
   return (
-    <section id="about" className="py-20 lg:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
+    <section id="about" className="py-20 lg:py-24 border-t border-neutral-200/50 dark:border-neutral-800/50 scroll-mt-12">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         {/* Two Column Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-12 items-center">

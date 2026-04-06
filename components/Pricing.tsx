@@ -35,7 +35,7 @@ const Pricing: React.FC = () => {
   };
 
   return (
-    <section id="pricing" className="py-12 sm:py-16 lg:py-20 xl:py-24 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-12">
+    <section id="pricing" className="py-12 sm:py-16 lg:py-20 xl:py-24 border-t border-neutral-200/50 dark:border-neutral-800/50 scroll-mt-12">
       <div className="px-6 lg:px-8 xl:px-12 3xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20">
 
@@ -71,7 +71,7 @@ const Pricing: React.FC = () => {
 
           {/* Right Side - Price Calculator */}
           <Reveal delay={150}>
-            <div className="bg-neutral-100 dark:bg-neutral-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-neutral-700 shadow-xl shadow-neutral-300/50 dark:shadow-black/30">
+            <div className="bg-white/60 dark:bg-neutral-800/60 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-neutral-200/60 dark:border-neutral-700/60 shadow-xl shadow-neutral-300/30 dark:shadow-black/20">
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
                 Estimate your commission
               </h3>
@@ -89,8 +89,8 @@ const Pricing: React.FC = () => {
                         onClick={() => setOptions({ ...options, type })}
                         className={`p-3 rounded-xl text-sm font-medium transition-all ${
                           options.type === type
-                            ? 'bg-accent-500 text-white'
-                            : 'bg-white dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-600'
+                            ? 'bg-accent-500 text-white shadow-md shadow-accent-500/25'
+                            : 'bg-white/80 dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-600'
                         }`}
                       >
                         {type.charAt(0).toUpperCase() + type.slice(1)} (${price})
@@ -111,8 +111,8 @@ const Pricing: React.FC = () => {
                         onClick={() => setOptions({ ...options, background: bg })}
                         className={`p-3 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                           options.background === bg
-                            ? 'bg-accent-500 text-white'
-                            : 'bg-white dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-600'
+                            ? 'bg-accent-500 text-white shadow-md shadow-accent-500/25'
+                            : 'bg-white/80 dark:bg-neutral-700/80 text-neutral-700 dark:text-neutral-300 hover:bg-white dark:hover:bg-neutral-600'
                         }`}
                       >
                         {bg.charAt(0).toUpperCase() + bg.slice(1)} {price > 0 && `+$${price}`}
