@@ -62,18 +62,6 @@ const Hero: React.FC = () => {
       <div className="relative z-10 w-full px-6 md:px-8 xl:px-12 3xl:px-16 py-6 md:py-0">
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
 
-          {/* Chibi Herta - centered, smaller */}
-          <Reveal>
-            <div className="relative mb-4">
-              <div className="absolute -inset-4 bg-gradient-to-br from-accent-500/15 via-transparent to-accent-500/10 rounded-full blur-2xl" />
-              <img
-                src="/compressedImages/chibi herta_no font.jpg"
-                alt="Herta Chibi"
-                className="relative w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full object-cover shadow-2xl ring-4 ring-white/30 dark:ring-neutral-800/50"
-              />
-            </div>
-          </Reveal>
-
           {/* Heading */}
           <Reveal delay={100}>
             <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50 leading-[1.1] mb-4">
